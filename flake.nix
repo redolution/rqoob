@@ -45,7 +45,7 @@
         buildInputs = [udev];
 
         postInstall =
-          (lib.optionalString stdenv.isLinux ''
+          (lib.optionalString stdenv.hostPlatform.isLinux ''
             install -D "$src/70-qoob.rules" "$out/lib/udev/rules.d/70-qoob.rules"
           '')
           + ''
